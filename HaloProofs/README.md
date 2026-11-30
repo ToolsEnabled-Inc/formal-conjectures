@@ -27,6 +27,10 @@ From the repository root, run `lake exe cache get` and then `lake env lean HaloP
 | `Hilbert17.f_not_sum_of_squares` | [Proof](hilbert17_motzkin_not_sos.lean#L92) | [Statement](https://github.com/google-deepmind/formal-conjectures/blob/b3d80916c946cb1f936ecc841511450750a85f2c/FormalConjectures/HilbertProblems/17.lean#L73) | [Problem](https://toolsenabled.ai/halo/problems/fc%3AHilbert17.f_not_sum_of_squares) |
 | `Mathoverflow17560.mathoverflow_17560.variants.all_nats` | [Proof](mathoverflow17560_all_nats.lean#L96) | [Statement](https://github.com/google-deepmind/formal-conjectures/blob/b3d80916c946cb1f936ecc841511450750a85f2c/FormalConjectures/Mathoverflow/17560.lean#L43) | [Problem](https://toolsenabled.ai/halo/problems/fc%3AMathoverflow17560.mathoverflow_17560.variants.all_nats) |
 
+## General polynomial result
+
+For any additive integer weight, a finite sum of polynomial squares has a positive coefficient at twice a maximal-weight exponent of its summands, provided some summand is nonzero. The theorem holds over any linearly ordered commutative ring. It extends the argument in the HALO Motzkin proof and uses the lexicographic tie-break from viniciusdepadua’s earlier bivariate proof. [Lean theorem](sumSq_max_weight.lean) · [Earlier proof](https://github.com/google-deepmind/formal-conjectures/pull/8332) · [Standalone package](https://github.com/ToolsEnabled-Inc/formal-conjectures/tree/a5da6a456a22b24478f79793e0f3a6fc655be45b)
+
 ## Related formal proofs
 
 - **Erdős 83.** An earlier Lean development proves the same intersection property for the construction and also proves the matching upper bound. [Construction](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos83/Counting.lean#L255) · [Upper bound](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos83.lean#L36)
