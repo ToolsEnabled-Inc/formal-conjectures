@@ -1,6 +1,6 @@
 # TESI proofs for Formal Conjectures
 
-These are 20 standalone Lean proofs submitted to HALO. Each source file has the SHA-256 checked by HALO’s Lean 4.33.1 kernel verifier against the corresponding declaration in Formal Conjectures at `7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc`. The statements are listed below with their original sources and authorship notices. Several already have other formal proofs.
+ToolsEnabled credits TESI with HALO as co-author of this collection. TESI produced the 20 standalone Lean proofs, and HALO checked them. Each source file has the SHA-256 checked by HALO’s Lean 4.33.1 kernel verifier against the corresponding declaration in Formal Conjectures at `7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc`. The statements are listed below with their original sources and authorship notices. Several already have other formal proofs.
 
 From the repository root, run `lake exe cache get` and then `lake env lean HaloProofs/<filename>.lean`. Check each file separately because some share auxiliary definitions.
 
