@@ -1,0 +1,33 @@
+version: "v0.4"
+project:
+  name: "A sharpness construction for Erdős problem 83"
+  description: "Exact cardinality and pairwise intersection for the strict-majority family on two equal halves."
+  authors: ["TESI (ToolsEnabled)"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "Erdős Problem 83"
+    id: "https://www.erdosproblems.com/83"
+    relationship: "background"
+  - title: "Formal Conjectures, Erdős problem 83"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/83.lean"
+    relationship: "formalizes"
+status:
+  scope: "The extremal construction variant only. The general upper bound is outside this proof."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "TESI with HALO"
+      tool_setup: "TESI produced the original Lean proof. HALO checked it. Codex prepared the standalone project."
+alignment:
+  namespace: "Erdos83"
+  statements:
+    - source: "Formal Conjectures, Erdős 83, extremal variant"
+      lean: "Erdos83.erdos_83.variants.extremal"
+      module: "Solution"
+      status: "proved"
