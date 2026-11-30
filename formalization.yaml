@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Maximal-weight coefficients in sums of polynomial squares and the Motzkin example
+  description: A finite sum of polynomial squares over a linearly ordered commutative ring has a positive
+    coefficient at twice some exponent of maximal integer weight in its summands, provided some summand
+    is nonzero. Together with the adapted nonnegativity proof, the lemma gives the classical Motzkin example over the reals.
+  authors:
+  - Joshua Pinckard
+  license: Apache-2.0
+  responsible_maintainers:
+  - Joshua Pinckard
+classification:
+  arxiv:
+  - math.AC
+  msc2020:
+  - 14P05
+  - 12D15
+sources:
+- title: The arithmetic-geometric inequality, Inequalities (1967), pp. 205–224
+  authors:
+  - Theodore S. Motzkin
+  relationship: formalizes
+- title: Extremal PSD forms with few terms
+  authors:
+  - Bruce Reznick
+  id: https://doi.org/10.1215/S0012-7094-78-04519-2
+  location: Duke Mathematical Journal 45 (1978), 363–374
+  relationship: adapts
+  note: Mathematical context for the weight bound on exponents of square summands. The Lean theorem
+    proves an extremal-coefficient version and does not formalize the entire paper.
+status:
+  scope: A finite sum of polynomial squares over a linearly ordered commutative ring has a positive
+    coefficient at twice some exponent of maximal integer weight in its summands, provided some summand
+    is nonzero. Together with the adapted nonnegativity proof, the lemma gives the classical Motzkin example over the reals.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: TESI with HALO
+    tool_setup: TESI produced the original obstruction verified by HALO. Codex extracted its general
+      coefficient theorem, applied it to Motzkin and prepared this package. Claude Opus 5.5 High reviewed
+      the mathematics and the comparisons with prior work.
+alignment:
+  namespace: Hilbert17
+  statements:
+  - source: Extremal PSD forms with few terms
+    lean: Hilbert17.sumSq_max_weight
+    module: Solution
+    status: proved
+  - source: The arithmetic-geometric inequality, Inequalities (1967), pp. 205–224
+    lean: Hilbert17.f_nonneg
+    module: Solution
+    status: proved
+  - source: The arithmetic-geometric inequality, Inequalities (1967), pp. 205–224
+    lean: Hilbert17.f_not_sum_of_squares
+    module: Solution
+    status: proved
+review:
+  status: agent-reviewed
+  notes: Internal agent review by Codex and Claude Opus 5.5 High. The underlying mathematics and the
+    earlier bivariate Lean proof are credited above.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/b3d80916c946cb1f936ecc841511450750a85f2c/FormalConjectures/HilbertProblems/17.lean
+  relationship: adapts
+  note: Formal Conjectures supplies the definition, bivariate statements and nonnegativity argument.
+- id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Counterexamples/Motzkin.lean
+  relationship: builds-on
+  note: Jeremy Tan and Heather Macbeth proved nonnegativity. The pinned file lists the non-sum-of-squares
+    direction as a TODO.
+- id: https://github.com/google-deepmind/formal-conjectures/pull/8332
+  relationship: builds-on
+  note: viniciusdepadua previously proved the bivariate non-sum-of-squares result with a weight bound
+    and lexicographic tie-breaking. That argument informed the extension to arbitrary additive integer weights.
+- id: https://github.com/ToolsEnabled-Inc/formal-conjectures/blob/9a3f51f99a23aa0ff8bfd6d96c944d47a65352cf/HaloProofs/hilbert17_motzkin_not_sos.lean
+  relationship: adapts
+  note: TESI with HALO supplied the original polynomial-square obstruction from which the general lemma
+    is extracted.
