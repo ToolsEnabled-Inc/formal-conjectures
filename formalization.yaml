@@ -31,3 +31,6 @@ alignment:
       lean: "Erdos83.erdos_83.variants.extremal"
       module: "Solution"
       status: "proved"
+review:
+  status: "self-assessed"
+  notes: "HALO checked the original proof. The standalone Solution and Challenge built on Lean 4.36.0. The proof uses propext, Classical.choice and Quot.sound."
